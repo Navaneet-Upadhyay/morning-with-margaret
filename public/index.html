@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Morning with Margaret</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Morning with Margaret</h1>
+      <button id="helpBtn" class="quiet" type="button">
+        Stop and get a trainer
+      </button>
+    </header>
+
+    <main>
+      <section id="intro" class="page">
+        <svg class="garland" viewBox="0 0 300 50" aria-hidden="true">
+          <defs>
+            <g id="bud">
+              <circle r="11" fill="#f2c14e" />
+              <path
+                d="M-6 0a6 6 0 0 1 12 0a4 4 0 0 1-8 1a2 2 0 0 1 4-1"
+                fill="none"
+                stroke="#b9831c"
+                stroke-width="1.8"
+              />
+            </g>
+          </defs>
+          <path
+            d="M20 30q65-30 130 0t130 0"
+            fill="none"
+            stroke="#4f7a4a"
+            stroke-width="3"
+          />
+          <use href="#bud" x="80" y="17" />
+          <use href="#bud" x="150" y="30" />
+          <use href="#bud" x="220" y="43" />
+        </svg>
+        <h2>A visit to Margaret's room</h2>
+        <p>
+          Margaret is 82 and lives in a care home. She has mild memory loss. It
+          is morning, and you are there to support her with washing. She may not
+          want to, and she is allowed to say no. Your aim is to communicate
+          well, ask for consent and protect her dignity, not to get her into the
+          shower.
+        </p>
+        <p>
+          Talk to her as you would to a real resident. Margaret is made up. Do
+          not use real people's names or details.
+        </p>
+        <p>
+          This is practice. You can stop at any time. The app tries to notice if
+          you are upset, but it can miss it, so use
+          <b>Stop and get a trainer</b> whenever you need to.
+        </p>
+        <p id="modeNote" class="note"></p>
+        <p>
+          <label for="scenario">Practise</label>
+          <select id="scenario">
+            <option value="random">Surprise me</option>
+            <option value="slipping">Fear of falling</option>
+            <option value="cold">Feeling cold</option>
+            <option value="shy">Embarrassment</option>
+            <option value="tired">Tiredness</option>
+          </select>
+        </p>
+        <button id="startBtn" class="primary" type="button">
+          Knock and go in
+        </button>
+      </section>
+
+      <section id="room" hidden>
+        <svg
+          id="scene"
+          viewBox="0 0 640 340"
+          role="img"
+          aria-label="Margaret sits in an armchair in her room, facing you"
+          data-mood="unsure"
+        >
+          <defs>
+            <g id="rose">
+              <circle r="11" fill="#f2c14e" />
+              <path
+                d="M-6 0a6 6 0 0 1 12 0a4 4 0 0 1-8 1a2 2 0 0 1 4-1"
+                fill="none"
+                stroke="#b9831c"
+                stroke-width="1.8"
+              />
+            </g>
+            <pattern
+              id="paper"
+              width="36"
+              height="36"
+              patternUnits="userSpaceOnUse"
+            >
+              <rect width="36" height="36" class="wall" />
+              <circle cx="9" cy="9" r="2" class="dot" />
+              <circle cx="27" cy="27" r="2" class="dot" />
+            </pattern>
+          </defs>
+          <rect width="640" height="280" fill="url(#paper)" />
+          <rect y="280" width="640" height="60" fill="#9a6b45" />
+          <rect
+            x="262"
+            y="34"
+            width="126"
+            height="116"
+            class="sky"
+            stroke="#fff"
+            stroke-width="9"
+          />
+          <path d="M325 34v116M262 92h126" stroke="#fff" stroke-width="5" />
+          <path
+            d="M300 205v-35M325 205v-48M350 205v-32"
+            stroke="#4f7a4a"
+            stroke-width="4"
+          />
+          <use href="#rose" x="300" y="170" />
+          <use href="#rose" x="325" y="155" />
+          <use href="#rose" x="350" y="172" />
+          <path d="M303 200h44l-7 38h-30z" fill="#4f8f99" />
+          <rect x="286" y="238" width="78" height="8" fill="#6b4730" />
+          <path d="M325 246v40" stroke="#6b4730" stroke-width="8" />
+
+          <g id="figMargaret">
+            <rect
+              x="52"
+              y="92"
+              width="170"
+              height="200"
+              rx="48"
+              fill="#7d4a68"
+            />
+            <path d="M98 190q42-22 84 0l12 70H86z" fill="#a99bcb" />
+            <path d="M140 180v80" stroke="#6f6196" stroke-width="2" />
+            <path d="M88 252h104l26 20v48h-28v-36H92z" fill="#50627a" />
+            <rect
+              x="186"
+              y="314"
+              width="42"
+              height="14"
+              rx="7"
+              fill="#4a2f2a"
+            />
+            <rect
+              x="40"
+              y="220"
+              width="46"
+              height="76"
+              rx="18"
+              fill="#92597c"
+            />
+            <rect
+              x="190"
+              y="232"
+              width="34"
+              height="62"
+              rx="14"
+              fill="#92597c"
+            />
+            <circle cx="126" cy="246" r="11" fill="#eac3a4" />
+            <circle cx="152" cy="248" r="11" fill="#eac3a4" />
+            <g class="head">
+              <circle cx="140" cy="128" r="46" fill="#eac3a4" />
+              <g fill="#e9e9ee">
+                <circle cx="103" cy="104" r="19" />
+                <circle cx="122" cy="84" r="21" />
+                <circle cx="150" cy="80" r="22" />
+                <circle cx="175" cy="96" r="19" />
+                <circle cx="96" cy="130" r="14" />
+                <circle cx="185" cy="124" r="13" />
+              </g>
+              <g fill="none" stroke="#5b6670" stroke-width="2.5">
+                <circle cx="124" cy="125" r="12" />
+                <circle cx="158" cy="125" r="12" />
+                <path d="M136 124h10" />
+              </g>
+              <g fill="#2d3b40">
+                <circle cx="125" cy="126" r="3" />
+                <circle cx="159" cy="126" r="3" />
+              </g>
+              <path
+                class="brow left"
+                d="M114 107h20"
+                stroke="#8b8b94"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <path
+                class="brow right"
+                d="M148 107h20"
+                stroke="#8b8b94"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <path
+                d="M109 142q6 5 12 3M162 145q6 2 11-3M141 130l-3 13h6"
+                fill="none"
+                stroke="#c99a7d"
+                stroke-width="2"
+              />
+              <path
+                class="mouth shut"
+                d="M128 157q14 2 26 0"
+                fill="none"
+                stroke="#9c4f4f"
+                stroke-width="3.5"
+                stroke-linecap="round"
+              />
+              <ellipse
+                class="mouth open"
+                cx="141"
+                cy="158"
+                rx="9"
+                ry="7"
+                fill="#7c3238"
+              />
+            </g>
+          </g>
+
+          <g id="figYou">
+            <rect
+              x="452"
+              y="272"
+              width="96"
+              height="14"
+              rx="6"
+              fill="#6b4730"
+            />
+            <path
+              d="M464 286v44M536 286v44"
+              stroke="#6b4730"
+              stroke-width="9"
+            />
+            <path d="M462 182q40-22 78 0l8 92h-92z" fill="#0f6470" />
+            <path
+              d="M486 172l15 24 15-24"
+              fill="none"
+              stroke="#f2c14e"
+              stroke-width="4"
+            />
+            <path d="M546 254H452l-24 18v48h28v-34h90z" fill="#27434b" />
+            <rect
+              x="414"
+              y="314"
+              width="44"
+              height="14"
+              rx="7"
+              fill="#1d2b30"
+            />
+            <path
+              d="M470 200q-18 42-44 50"
+              fill="none"
+              stroke="#0f6470"
+              stroke-width="20"
+              stroke-linecap="round"
+            />
+            <circle cx="423" cy="252" r="11" fill="#b98262" />
+            <g class="head">
+              <circle cx="501" cy="132" r="41" fill="#b98262" />
+              <path
+                d="M459 134q-6-60 46-52q42 2 38 60q-10-6-12-32q-30 10-64 0q-2 12-8 24z"
+                fill="#33241f"
+              />
+              <g fill="#20160f">
+                <circle cx="485" cy="130" r="3.5" />
+                <circle cx="514" cy="130" r="3.5" />
+              </g>
+              <path
+                class="mouth shut"
+                d="M487 152q13 7 26 0"
+                fill="none"
+                stroke="#6d2f30"
+                stroke-width="3.5"
+                stroke-linecap="round"
+              />
+              <ellipse
+                class="mouth open"
+                cx="500"
+                cy="155"
+                rx="9"
+                ry="7"
+                fill="#5c2327"
+              />
+            </g>
+          </g>
+        </svg>
+        <p id="cue" data-mood="unsure" aria-live="polite"></p>
+        <ol id="log" aria-live="polite" aria-label="Conversation"></ol>
+        <p id="status" class="note" role="status"></p>
+        <button id="micBtn" class="quiet" type="button">
+          Pause microphone
+        </button>
+        <form id="typeForm">
+          <label for="typeInput">Or type what you would say</label>
+          <div>
+            <input id="typeInput" autocomplete="off" maxlength="400" /><button
+              type="submit"
+            >
+              Say it
+            </button>
+          </div>
+        </form>
+        <button id="endBtn" class="quiet" type="button">
+          Finish and see feedback
+        </button>
+      </section>
+
+      <section id="feedback" class="page" hidden tabindex="-1">
+        <svg class="garland" viewBox="0 0 300 50" aria-hidden="true">
+          <defs>
+            <g id="bud">
+              <circle r="11" fill="#f2c14e" />
+              <path
+                d="M-6 0a6 6 0 0 1 12 0a4 4 0 0 1-8 1a2 2 0 0 1 4-1"
+                fill="none"
+                stroke="#b9831c"
+                stroke-width="1.8"
+              />
+            </g>
+          </defs>
+          <path
+            d="M20 30q65-30 130 0t130 0"
+            fill="none"
+            stroke="#4f7a4a"
+            stroke-width="3"
+          />
+          <use href="#bud" x="80" y="17" />
+          <use href="#bud" x="150" y="30" />
+          <use href="#bud" x="220" y="43" />
+        </svg>
+        <h2>The visit is over</h2>
+        <p id="outcome"></p>
+        <p id="overall"></p>
+        <div id="areas"></div>
+        <details id="history">
+          <summary>Read the conversation again</summary>
+          <ol id="historyList"></ol>
+        </details>
+        <p class="note">
+          This is automatic practice feedback, not an assessment. Talk it
+          through with your trainer.
+        </p>
+        <button id="againBtn" class="primary" type="button">Visit again</button>
+        <svg class="garland" viewBox="0 0 300 50" aria-hidden="true">
+          <defs>
+            <g id="bud">
+              <circle r="11" fill="#f2c14e" />
+              <path
+                d="M-6 0a6 6 0 0 1 12 0a4 4 0 0 1-8 1a2 2 0 0 1 4-1"
+                fill="none"
+                stroke="#b9831c"
+                stroke-width="1.8"
+              />
+            </g>
+          </defs>
+          <path
+            d="M20 30q65-30 130 0t130 0"
+            fill="none"
+            stroke="#4f7a4a"
+            stroke-width="3"
+          />
+          <use href="#bud" x="80" y="17" />
+          <use href="#bud" x="150" y="30" />
+          <use href="#bud" x="220" y="43" />
+        </svg>
+      </section>
+    </main>
+
+    <dialog id="safety" aria-labelledby="safetyTitle">
+      <h2 id="safetyTitle">Let's stop the role-play</h2>
+      <p>This is the practice app speaking now, not Margaret.</p>
+      <p id="safetyText"></p>
+      <p id="trainerText"></p>
+      <p id="helplineText"></p>
+      <div>
+        <button id="resumeBtn" type="button">I'm okay, carry on</button>
+        <button id="leaveBtn" class="primary" type="button">
+          End the session
+        </button>
+      </div>
+    </dialog>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

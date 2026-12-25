@@ -1,0 +1,89 @@
+:root {
+  --wall: #e6eef0; --paper: #fff; --ink: #17333a; --soft: #4d686f;
+  --teal: #0f6470; --plum: #6d3b66; --towel: #f2c14e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 1.0625rem/1.55 "Atkinson Hyperlegible", system-ui, sans-serif; }
+header, main { max-width: 42rem; margin: 0 auto; padding: 1rem; }
+header { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; align-items: center; }
+h1 { font: 500 1.6rem/1.2 Newsreader, Georgia, serif; margin: 0; }
+h2 { font: 500 1.5rem/1.2 Newsreader, Georgia, serif; margin-top: 0; }
+button, input { font: inherit; border-radius: .4rem; border: 2px solid var(--teal); padding: .6rem 1rem; }
+button { background: var(--paper); color: var(--teal); cursor: pointer; }
+button.primary { background: var(--teal); color: #fff; font-weight: 700; }
+button.quiet { background: transparent; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--plum); outline-offset: 2px; }
+.note { color: var(--soft); font-size: .95rem; }
+
+/* What you can see her doing: the thing students should learn to watch. */
+#cue { font: 500 1.45rem/1.35 Newsreader, Georgia, serif; border-left: .5rem solid var(--towel); padding: .25rem 0 .25rem 1rem; }
+#cue[data-mood="guarded"], #cue[data-mood="distressed"] { border-color: var(--plum); }
+#cue[data-mood="warming"], #cue[data-mood="comfortable"] { border-color: var(--teal); }
+
+#log { list-style: none; padding: 0; height: 40vh; min-height: 14rem; overflow-y: auto; background: var(--paper); border-radius: .6rem; }
+#log li { padding: .6rem 1rem; }
+#log .margaret { font: 1.25rem/1.45 Newsreader, Georgia, serif; }
+#log .student { text-align: right; color: var(--soft); }
+#log b { display: block; font: 700 .85rem "Atkinson Hyperlegible", system-ui, sans-serif; color: var(--plum); }
+
+#micBtn { width: 100%; padding: 1rem; font-size: 1.2rem; }
+#micBtn[aria-pressed="true"] { background: var(--plum); border-color: var(--plum); }
+#typeForm { margin: 1rem 0; }
+#typeForm label { display: block; font-size: .95rem; color: var(--soft); }
+#typeForm div { display: flex; gap: .5rem; }
+#typeForm input { flex: 1; min-width: 0; }
+
+.area { background: var(--paper); border-radius: .6rem; padding: 1rem; margin-bottom: .75rem; }
+.area h3 { margin: 0; display: flex; justify-content: space-between; gap: 1rem; }
+.area h3 span { font-weight: 400; color: var(--plum); }
+
+dialog { max-width: 30rem; width: calc(100% - 2rem); border: 0; border-top: .6rem solid var(--towel); border-radius: .6rem; padding: 1.5rem; color: var(--ink); }
+dialog::backdrop { background: rgb(23 51 58 / .75); }
+dialog div { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; }
+
+/* Opening and closing pages */
+.page { background: var(--paper); border: 6px double var(--teal); border-radius: 1rem; padding: 1.5rem; }
+.page h2 { text-align: center; }
+.garland { display: block; width: min(18rem, 100%); margin: 0 auto; }
+#feedback .area { border: 1px solid var(--soft); }
+
+/* The room */
+#scene { display: block; width: 100%; height: auto; border-radius: .8rem; border: 4px solid #6b4730; }
+.wall { fill: #f3e9d8; } .dot { fill: #d9c4a0; } .sky { fill: #bfe0f0; }
+.head, .brow, .open { transform-box: fill-box; transform-origin: center; transition: transform .4s; }
+.open { visibility: hidden; }
+.talking .open { visibility: visible; animation: chat .28s ease-in-out infinite alternate; }
+.talking .shut { visibility: hidden; }
+@keyframes chat { from { transform: scaleY(.25); } to { transform: scaleY(1.1); } }
+#scene:is([data-mood="guarded"], [data-mood="distressed"]) .brow.left { transform: rotate(16deg); }
+#scene:is([data-mood="guarded"], [data-mood="distressed"]) .brow.right { transform: rotate(-16deg); }
+#scene[data-mood="distressed"] #figMargaret .head { transform: rotate(-12deg); }
+#scene:is([data-mood="warming"], [data-mood="comfortable"]) .brow { transform: translateY(-3px); }
+
+/* Speech bubbles */
+#log { height: 30vh; padding: .5rem; background: transparent; }
+#log li { width: fit-content; max-width: 85%; margin: .5rem 0; border-radius: 1.2rem; animation: arrive .3s ease-out; }
+#log .margaret { background: var(--paper); border-bottom-left-radius: .2rem; }
+#log .student { margin-left: auto; background: var(--teal); color: #fff; border-bottom-right-radius: .2rem; }
+#log .student b { color: var(--towel); }
+@keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
+#status { min-height: 1.5em; text-align: center; font-weight: 700; }
+
+/* Evening */
+@media (prefers-color-scheme: dark) {
+  :root { --wall: #14242a; --paper: #1f353d; --ink: #eef4f5; --soft: #b7cbd0; --teal: #4fb3bf; --plum: #e3a8da; }
+  button.primary, #log .student { background: #0f6470; }
+  .wall { fill: #5a5266; } .dot { fill: #7a7088; } .sky { fill: #28395f; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0s !important; transition: none !important; } .talking .open { animation: none; } }
+#overall:not(:empty) { font-weight: 700; border-left: .5rem solid var(--towel); padding: .5rem 1rem; background: var(--paper); }
+
+#overall:not(:empty) { font-weight: 700; font-size: 1.15rem; border-left: .5rem solid var(--towel); padding-left: .75rem; }
+
+#history { margin: 1rem 0; }
+#history summary { cursor: pointer; font-weight: 700; }
+#history li { margin-bottom: .5rem; }
+
+select { font: inherit; padding: .4rem; border: 2px solid var(--teal); border-radius: .4rem; background: var(--paper); color: var(--ink); }
+#history small { display: block; color: var(--plum); font-weight: 700; }
