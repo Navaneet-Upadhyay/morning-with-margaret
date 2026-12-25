@@ -27,8 +27,8 @@ There are no packages to install.
 ## Quick start
 
 ```
-git clone <your-repository-url>
-cd <repository-folder>
+git clone https://github.com/Navaneet-Upadhyay/morning-with-margaret
+cd morning-with-margaret
 node server.js
 ```
 
